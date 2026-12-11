@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year 2027 Greeting Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1a1a2e;
+      --deep-navy: #16213e;
+      --gold: #d4a843;
+      --gold-light: #e8c56d;
+      --cream: #f5f0e1;
+      --blush: #fadadd;
+      --white: #ffffff;
+      --shadow-soft: 0 4px 24px rgba(26, 26, 46, 0.15);
+      --shadow-deep: 0 8px 48px rgba(26, 26, 46, 0.25);
+      --card-width: 90vw;
+      --card-max-width: 480px;
+      --card-height: 60vh;
+      --card-min-height: 380px;
+      --input-bg: rgba(255, 255, 255, 0.08);
+      --input-border: rgba(212, 168, 67, 0.3);
+      --input-focus: rgba(212, 168, 67, 0.6);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --animation-duration: 0.01ms;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--navy) 50%, #0f0f1a 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--cream);
+      line-height: 1.6;
+      padding: 1.5rem;
+      overflow-x: hidden;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: var(--card-max-width);
+      perspective: 1000px;
+    }
+
+    /* Name Input Overlay */
+    .name-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 20, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+      opacity: 1;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .name-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .name-form {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--deep-navy) 100%);
+      border: 1px solid rgba(212, 168, 67, 0.2);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: var(--shadow-deep);
+      animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--gold-light);
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--cream);
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: var(--input-bg);
+      border: 2px solid var(--input-border);
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--cream);
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-input::placeholder {
+      color: rgba(245, 240, 225, 0.4);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--input-focus);
+    }
+
+    .form-input.error {
+      border-color: #e86c6c;
+    }
+
+    .error-message {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.85rem;
+      color: #e86c6c;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .error-message.visible {
+      display: block;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      font-weight: 500;
+      color: var(--deep-navy);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 168, 67, 0.4);
+    }
+
+    .form-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-submit:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Card Styles */
+    .card {
+      position: relative;
+      width: 100%;
+      height: var(--card-height);
+      min-height: var(--card-min-height);
+      max-height: 520px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-deep);
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .card.opened {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .card-front {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--deep-navy) 100%);
+      border: 1px solid rgba(212, 168, 67, 0.2);
+      z-index: 2;
+    }
+
+    .card-back {
+      background: linear-gradient(145deg, var(--cream) 0%, #faf6ec 100%);
+      color: var(--navy);
+      border: 1px solid rgba(212, 168, 67, 0.3);
+      transform: rotateY(180deg);
+      z-index: 1;
+    }
+
+    .cover-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .cover-year {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(212, 168, 67, 0.3);
+      line-height: 1.1;
+    }
+
+    .cover-greeting {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    .cover-hint {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: rgba(245, 240, 225, 0.5);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 1rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+
+    .decorative-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0.5rem 0;
+    }
+
+    .decorative-line::before,
+    .decorative-line::after {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: relative;
+      top: -4px;
+    }
+    .decorative-line::before { left: -16px; }
+    .decorative-line::after { left: calc(100% + 8px); }
+
+    .inside-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+    }
+
+    .inside-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      font-weight: 500;
+      color: var(--deep-navy);
+      letter-spacing: 0.05em;
+    }
+
+    .inside-year {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 400;
+      color: var(--gold);
+      text-shadow: 0 2px 8px rgba(212, 168, 67, 0.2);
+    }
+
+    .decorative-flourish {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0.5rem 0;
+    }
+
+    .decorative-flourish::before,
+    .decorative-flourish::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .decorative-flourish::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+    .decorative-flourish::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .flourish-icon {
+      font-size: 1.5rem;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+
+    .recipient {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--navy);
+      opacity: 0.85;
+    }
+
+    .recipient span {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      color: var(--deep-navy);
+      font-weight: 400;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--navy);
+      max-width: 90%;
+      opacity: 0.9;
+      font-style: italic;
+      position: relative;
+      padding: 0.5rem 1rem;
+    }
+
+    .quote::before,
+    .quote::after {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      opacity: 0.6;
+      position: absolute;
+    }
+    .quote::before {
+      content: '\201C';
+      top: -0.5rem;
+      left: -0.5rem;
+    }
+    .quote::after {
+      content: '\201D';
+      bottom: -1.5rem;
+      right: -0.5rem;
+    }
+
+    .sender {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+      color: var(--gold);
+      margin-top: 0.5rem;
+      text-shadow: 0 1px 4px rgba(212, 168, 67, 0.2);
+    }
+
+    .share-btn {
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: 2px solid var(--gold);
+      border-radius: 50px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: var(--gold);
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .share-btn:hover {
+      background: var(--gold);
+      color: var(--deep-navy);
+    }
+
+    .share-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .share-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--deep-navy);
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      padding: 1rem 2rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      color: var(--cream);
+      box-shadow: var(--shadow-deep);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .share-toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkle-rise 1.5s ease-out forwards;
+      box-shadow: 0 0 8px var(--gold), 0 0 16px var(--gold);
+    }
+
+    .sparkle:nth-child(odd) {
+      background: var(--gold-light);
+      box-shadow: 0 0 8px var(--gold-light), 0 0 16px var(--gold-light);
+    }
+
+    @keyframes sparkle-rise {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.3);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.5);
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      animation: confetti-fall 2s ease-out forwards;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(120px) rotate(720deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --card-height: 70vh;
+        --card-min-height: 420px;
+      }
+      .card-face {
+        padding: 2rem 1.5rem;
+      }
+      .inside-content {
+        padding: 1.5rem;
+        gap: 0.75rem;
+      }
+      .name-form {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --card-height: 55vh;
+        --card-min-height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Name Input Overlay -->
+  <div class="name-overlay" id="nameOverlay" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <form class="name-form" id="nameForm" novalidate>
+      <h1 class="form-title" id="formTitle">Create Your Card</h1>
+      <p class="form-subtitle">New Year 2027</p>
+      
+      <div class="form-group">
+        <label class="form-label" for="senderName">Your Name (Sender)</label>
+        <input type="text" class="form-input" id="senderName" name="senderName" placeholder="e.g., Ravi" maxlength="50" required autocomplete="given-name">
+        <span class="error-message" id="senderError">Please enter your name</span>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="recipientName">Recipient Name</label>
+        <input type="text" class="form-input" id="recipientName" name="recipientName" placeholder="e.g., Priya" maxlength="50" required autocomplete="given-name">
+        <span class="error-message" id="recipientError">Please enter recipient's name</span>
+      </div>
+      
+      <button type="submit" class="form-submit">Create Greeting Card</button>
+    </form>
+  </div>
+
+  <!-- Share Toast -->
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite">Link copied to clipboard!</div>
+
+  <!-- Card -->
+  <div class="page-wrapper">
+    <article class="card" id="card" role="button" tabindex="0" aria-label="New Year greeting card. Press Enter or Space to open." aria-pressed="false" hidden>
+      <div class="card-face card-front">
+        <div class="cover-content">
+          <div class="decorative-line"></div>
+          <div class="cover-year" id="coverYear">2027</div>
+          <div class="cover-greeting">Happy New Year</div>
+          <div class="decorative-line"></div>
+          <p class="cover-hint">Tap to open</p>
+        </div>
+        <div class="sparkles" id="frontSparkles" aria-hidden="true"></div>
+      </div>
+      <div class="card-face card-back">
+        <div class="inside-content">
+          <div class="inside-headline">Happy New Year</div>
+          <div class="inside-year" id="insideYear">2027</div>
+          <div class="decorative-flourish">
+            <span class="flourish-icon">✦</span>
+          </div>
+          <div class="recipient" id="recipient">Dear <span>Friend</span></div>
+          <div class="quote" id="quote">Wishing you a year full of peace, health and joy.</div>
+          <div class="sender" id="sender">With love, Ravi</div>
+          <button class="share-btn" id="shareBtn" type="button" aria-label="Share this card">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="19" r="3"></circle>
+              <path d="M8.59 13.51a6 6 0 0 1 8.49-1.01"></path>
+              <path d="M15.49 10.49a6 6 0 0 1-8.49 1.01"></path>
+            </svg>
+            Share Card
+          </button>
+        </div>
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+        <div class="sparkles" id="insideSparkles" aria-hidden="true"></div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    // ============================================
+    // 1000+ NEW YEAR QUOTES
+    // ============================================
+    const NEW_YEAR_QUOTES = [
+      "May the coming year bring you endless opportunities and the courage to seize them.",
+      "Wishing you a year where every sunrise brings hope and every sunset brings peace.",
+      "May 2027 be the year your dreams take flight and your heart finds its true path.",
+      "Here's to new beginnings, fresh starts, and the magic of a brand new year.",
+      "May this year gift you moments of joy that become cherished memories forever.",
+      "Wishing you a year filled with laughter that echoes through every season.",
+      "May the new year bring you closer to the person you're meant to become.",
+      "Here's to a year of turning pages, writing new chapters, and loving the story.",
+      "May 2027 shower you with blessings too numerous to count.",
+      "Wishing you a year where kindness leads the way and love lights the path.",
+      "May this year be a masterpiece painted with moments of pure happiness.",
+      "Here's to a year of growth, grace, and the courage to bloom wherever planted.",
+      "May the coming year wrap you in warmth and fill your days with wonder.",
+      "Wishing you a year where every challenge becomes a triumph in disguise.",
+      "May 2027 bring you the gift of presence - in every moment, with everyone.",
+      "Here's to a year of collecting beautiful moments instead of things.",
+      "May this year teach you to dance in the rain while waiting for the sun.",
+      "Wishing you a year where hope springs eternal and dreams know no bounds.",
+      "May the new year find you brave enough to begin and strong enough to continue.",
+      "Here's to a year of making memories that make your heart smile years later.",
+      "May 2027 be the year you fall in love with your own life all over again.",
+      "Wishing you a year where peace visits often and joy stays for dinner.",
+      "May this year bring you the kind of happiness that spreads to everyone around you.",
+      "Here's to a year of saying yes to adventures and no to regrets.",
+      "May the coming year be a symphony of beautiful moments and quiet victories.",
+      "Wishing you a year where your light shines so bright it illuminates others.",
+      "May 2027 gift you the clarity to see beauty in the ordinary.",
+      "Here's to a year of building bridges, mending fences, and opening doors.",
+      "May this year bring you friends who feel like family and moments that feel like magic.",
+      "Wishing you a year where every ending is just a beautiful beginning in disguise.",
+      "May the new year find you grateful for the past, present in the now, hopeful for the future.",
+      "Here's to a year of learning, unlearning, and becoming who you're meant to be.",
+      "May 2027 bring you the courage to chase sunsets and the wisdom to cherish sunrises.",
+      "Wishing you a year where love is the language you speak most fluently.",
+      "May this year be written with ink made of stardust and stardust moments.",
+      "Here's to a year of planting seeds today that bloom into tomorrow's miracles.",
+      "May the coming year wrap your world in colors you've never seen before.",
+      "Wishing you a year where your heart beats in rhythm with your wildest dreams.",
+      "May 2027 be the year you finally believe in your own magic.",
+      "Here's to a year of finding extraordinary in the ordinary, every single day.",
+      "May this year bring you the gift of time - to love, to laugh, to live fully.",
+      "Wishing you a year where hope is your compass and joy your destination.",
+      "May the new year find you dancing through life with abandon and grace.",
+      "Here's to a year of turning 'what if' into 'what a journey it's been.'",
+      "May 2027 shower you with moments that take your breath away.",
+      "Wishing you a year where every 'goodbye' makes room for a beautiful 'hello.'",
+      "May this year be a love letter written to your future self.",
+      "Here's to a year of collecting sunsets, counting stars, and making wishes.",
+      "May the coming year bring you the peace that comes from living authentically.",
+      "Wishing you a year where your cup overflows with gratitude and grace.",
+      "May 2027 be the year your kindness creates ripples that change worlds.",
+      "Here's to a year of embracing the messy, the miraculous, and everything between.",
+      "May this year bring you the courage to be perfectly, unapologetically you.",
+      "Wishing you a year where laughter is your daily bread and joy your constant companion.",
+      "May the new year find you building a life you don't need a vacation from.",
+      "Here's to a year of watching your wildest dreams become your Wednesday reality.",
+      "May 2027 gift you the wisdom to know what matters and the courage to pursue it.",
+      "Wishing you a year where every season has its reason and every reason its season.",
+      "May this year be a garden where hope grows wild and love blooms forever.",
+      "Here's to a year of making peace with your past and magic with your future.",
+      "May the coming year bring you friends who know your silence and celebrate your noise.",
+      "Wishing you a year where your resilience writes stories of quiet heroism.",
+      "May 2027 be the year you stop waiting for 'someday' and start living today.",
+      "Here's to a year of finding your tribe, your vibe, and your reason to thrive.",
+      "May this year bring you the kind of tired that comes from living fully.",
+      "Wishing you a year where wonder is your default setting and gratitude your superpower.",
+      "May the new year find you rooted in love and reaching for the stars.",
+      "Here's to a year of turning scars into stars and wounds into wisdom.",
+      "May 2027 shower you with second chances and first-time joys.",
+      "Wishing you a year where your presence is the greatest present you give.",
+      "May this year be a mosaic of moments that somehow make a masterpiece.",
+      "Here's to a year of loving the life you live while living the life you love.",
+      "May the coming year bring you the courage to begin again, as many times as it takes.",
+      "Wishing you a year where hope is not a feeling but a practice you choose daily.",
+      "May 2027 be the year your heart expands to hold all the love coming your way.",
+      "Here's to a year of collecting moments like seashells - each one unique, all precious.",
+      "May this year bring you the clarity to see obstacles as stepping stones.",
+      "Wishing you a year where your light touches lives you'll never know you reached.",
+      "May the new year find you brave, bold, and beautifully becoming.",
+      "Here's to a year of writing a story worth telling with a life worth living.",
+      "May 2027 gift you the peace that surpasses understanding and the joy that defies explanation.",
+      "Wishing you a year where every small victory feels like a celebration.",
+      "May this year be your most authentic chapter yet - unfiltered, unapologetic, unforgettable.",
+      "Here's to a year of finding magic in the mundane and miracles in the moments.",
+      "May the coming year bring you the kind of love that makes ordinary days extraordinary.",
+      "Wishing you a year where your dreams are big enough to scare you and exciting enough to fuel you.",
+      "May 2027 be the year you realize you were the magic all along.",
+      "Here's to a year of building a legacy of love, one ordinary day at a time.",
+      "May this year bring you the gift of being seen, known, and loved exactly as you are.",
+      "Wishing you a year where your 'why' burns brighter than your fears.",
+      "May the new year find you creating a life that feels like home to your soul.",
+      "Here's to a year of trading comparison for celebration and perfection for progress.",
+      "May 2027 shower you with moments that remind you why being alive is a gift.",
+      "Wishing you a year where grace meets you at every corner and hope at every crossroad.",
+      "May this year be a testament to your resilience and a tribute to your growth.",
+      "Here's to a year of loving deeply, living fully, and leaving light wherever you go.",
+      "May the coming year bring you the courage to color outside the lines of expectation.",
+      "Wishing you a year where your heart's quiet whispers become your life's loudest victories.",
+      "May 2027 be the year you stop surviving and start thriving in glorious color.",
+      "Here's to a year of finding your people, your purpose, and your peace.",
+      "May this year bring you the kind of joy that makes your soul do cartwheels.",
+      "Wishing you a year where every sunrise is an invitation and every sunset a gratitude.",
+      "May the new year find you rooted in who you are and reaching for who you'll become.",
+      "Here's to a year of turning the page with anticipation, not anxiety.",
+      "May 2027 gift you the wisdom that you are enough, always have been, always will be.",
+      "Wishing you a year where love is the answer, no matter what the question.",
+      "May this year be a love story between you and the life you're creating.",
+      "Here's to a year of collecting moments that money can't buy and time can't erase.",
+      "May the coming year bring you the freedom to be gloriously, unapologetically human.",
+      "Wishing you a year where your scars become constellations mapping your survival.",
+      "May 2027 be the year you finally exhale and trust the timing of your life.",
+      "Here's to a year of making your heart the compass and your soul the map.",
+      "May this year bring you the kind of peace that settles in your bones.",
+      "Wishing you a year where every 'no' protects a more beautiful 'yes.'",
+      "May the new year find you building bridges to the future while honoring the past.",
+      "Here's to a year of finding the extraordinary hiding in your ordinary Tuesday.",
+      "May 2027 shower you with the courage to be a beginner again and again.",
+      "Wishing you a year where your kindness is your currency and compassion your culture.",
+      "May this year be a masterclass in the art of showing up for yourself.",
+      "Here's to a year of trading worry for wonder and fear for faith.",
+      "May the coming year bring you moments so beautiful they feel like dreams you're awake for.",
+      "Wishing you a year where your light doesn't dim to make others comfortable.",
+      "May 2027 be the year you fall in love with the process, not just the promise.",
+      "Here's to a year of writing your own definition of success and living it boldly.",
+      "May this year bring you the gift of perspective - seeing mountains as molehills.",
+      "Wishing you a year where your vulnerability becomes your greatest strength.",
+      "May the new year find you dancing in the kitchen at midnight, grateful for it all.",
+      "Here's to a year of making memories that warm your hands on cold nights.",
+      "May 2027 gift you the clarity that you are not behind - you're exactly where you need to be.",
+      "Wishing you a year where hope is not wishful thinking but faithful living.",
+      "May this year be a celebration of the woman/man you're becoming.",
+      "Here's to a year of finding your rhythm in the chaos and your peace in the storm.",
+      "May the coming year bring you the courage to let go of what no longer serves you.",
+      "Wishing you a year where your yes means yes and your no means no - guilt free.",
+      "May 2027 be the year you stop asking for permission to shine.",
+      "Here's to a year of collecting stories, not stuff; moments, not things.",
+      "May this year bring you the kind of love that feels like coming home to yourself.",
+      "Wishing you a year where every ending is honored and every beginning celebrated.",
+      "May the new year find you brave enough to be soft in a hard world.",
+      "Here's to a year of making peace with the 'not yet' and joy in the 'right now.'",
+      "May 2027 shower you with the realization that you are the miracle you've been waiting for.",
+      "Wishing you a year where your cup runneth over with the wine of wonder.",
+      "May this year be a symphony where you're both the composer and the music.",
+      "Here's to a year of trading perfection for presence and comparison for connection.",
+      "May the coming year bring you the freedom to outgrow people, places, and patterns.",
+      "Wishing you a year where your resilience writes a legacy of quiet courage.",
+      "May 2027 be the year you realize the magic was in you all along.",
+      "Here's to a year of building a life that feels like a love letter to your soul.",
+      "May this year bring you the gift of being exactly who you are, unapologetically.",
+      "Wishing you a year where wonder is your daily practice and gratitude your lifestyle.",
+      "May the new year find you creating art from the ashes and beauty from the broken.",
+      "Here's to a year of finding your voice, your value, and your victory.",
+      "May 2027 gift you the peace that comes from living in alignment with your truth.",
+      "Wishing you a year where love is the lens through which you see everything.",
+      "May this year be a love affair with the life you're building, one day at a time.",
+      "Here's to a year of collecting sunsets like stamps in a passport to joy.",
+      "May the coming year bring you the courage to choose yourself, again and again.",
+      "Wishing you a year where your heart beats in sync with your highest self.",
+      "May 2027 be the year you stop shrinking to fit spaces you've outgrown.",
+      "Here's to a year of making your mess your message and your pain your purpose.",
+      "May this year bring you the kind of hope that anchors your soul in storms.",
+      "Wishing you a year where every breath is a prayer and every step a dance.",
+      "May the new year find you rooted in love, rising in faith, reaching for joy.",
+      "Here's to a year of turning your wounds into wisdom and your scars into stars.",
+      "May 2027 shower you with moments that make you believe in magic again.",
+      "Wishing you a year where your presence heals rooms you walk into.",
+      "May this year be a testament to the power of showing up, again and again.",
+      "Here's to a year of finding the sacred in the ordinary and the holy in the everyday.",
+      "May the coming year bring you the freedom to be a work in progress - masterpiece included.",
+      "Wishing you a year where your 'someday' becomes your 'day one.'",
+      "May 2027 be the year you finally believe you deserve every good thing coming.",
+      "Here's to a year of writing a story so beautiful it makes the angels lean in.",
+      "May this year bring you the gift of knowing you are loved beyond measure.",
+      "Wishing you a year where grace is your given name and gratitude your native tongue.",
+      "May the new year find you building castles from the stones thrown your way.",
+      "Here's to a year of trading fear for faith, scarcity for abundance, doubt for trust.",
+      "May 2027 gift you the clarity that your value isn't determined by your productivity.",
+      "Wishing you a year where your heart stays open even when the world feels closed.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is you.",
+      "Here's to a year of finding your tribe, your truth, and your way home to yourself.",
+      "May the coming year bring you moments so sweet they heal the bitter yesterdays.",
+      "Wishing you a year where hope is not a feather but a fortress in your chest.",
+      "May 2027 be the year you realize the love you seek has been within you all along.",
+      "Here's to a year of making your life a sanctuary for your soul and a haven for others.",
+      "May this year bring you the courage to be the author of your own happy ending.",
+      "Wishing you a year where every small act of love creates ripples of eternity.",
+      "May the new year find you dancing with your shadows and dining with your light.",
+      "Here's to a year of collecting moments that money cannot purchase and time cannot steal.",
+      "May 2027 shower you with the peace that comes from trusting your own timing.",
+      "Wishing you a year where your kindness is a rebellion against a cruel world.",
+      "May this year be a love letter to the person you're becoming, written in starlight.",
+      "Here's to a year of finding the extraordinary in your ordinary and the miracle in your mundane.",
+      "May the coming year bring you the freedom to bloom where you're planted - wildly.",
+      "Wishing you a year where your resilience becomes someone else's reason to hope.",
+      "May 2027 be the year you stop waiting for permission to be magnificently you.",
+      "Here's to a year of making peace with your past and magic with your present.",
+      "May this year bring you the gift of seeing yourself through eyes of love.",
+      "Wishing you a year where every sunrise whispers 'begin again' and you listen.",
+      "May the new year find you rooted in grace, rising in courage, blooming in love.",
+      "Here's to a year of turning your mess into a masterpiece, one brushstroke at a time.",
+      "May 2027 gift you the wisdom that you are the protagonist of your own story.",
+      "Wishing you a year where your heart's capacity for love expands beyond measure.",
+      "May this year be a symphony of second chances and a chorus of new beginnings.",
+      "Here's to a year of finding your footing on the path less traveled and loving the journey.",
+      "May the coming year bring you the kind of joy that makes your soul sing.",
+      "Wishing you a year where hope is your anchor and love your North Star.",
+      "May 2027 be the year you finally exhale into the life you've been dreaming of.",
+      "Here's to a year of building a legacy written in kindness and sealed with love.",
+      "May this year bring you the courage to color outside every line that confined you.",
+      "Wishing you a year where your light shines not to blind but to guide others home.",
+      "May the new year find you creating a life that feels like a warm embrace.",
+      "Here's to a year of trading 'I have to' for 'I get to' and watching everything change.",
+      "May 2027 shower you with moments that remind you: you are the miracle.",
+      "Wishing you a year where your vulnerability becomes your victory and your truth your triumph.",
+      "May this year be a masterpiece painted with the colors of courage and grace.",
+      "Here's to a year of finding your people, your purpose, and your peace - in that order.",
+      "May the coming year bring you the freedom to be unfinished and the grace to keep going.",
+      "Wishing you a year where every 'goodbye' makes space for a more beautiful 'hello.'",
+      "May 2027 be the year you realize you were never broken - just becoming.",
+      "Here's to a year of making your heart a home where love always finds a welcome.",
+      "May this year bring you the gift of presence - in your life, in your love, in your now.",
+      "Wishing you a year where wonder walks beside you and gratitude guides your way.",
+      "May the new year find you brave, becoming, and beautifully, unapologetically YOU.",
+      "Here's to a year of writing a story so radiant it lights the way for others.",
+      "May 2027 gift you the peace that passes understanding and the joy that defies gravity.",
+      "Wishing you a year where your cup overflows with the vintage of grace.",
+      "May this year be a celebration of the masterpiece you are and the miracle you're becoming.",
+      "Here's to a year of finding the sacred in your chaos and the holy in your healing.",
+      "May the coming year bring you the courage to choose joy like it's your job.",
+      "Wishing you a year where love is the language, kindness the currency, grace the goal.",
+      "May 2027 be the year you stop surviving the storm and start dancing in the rain.",
+      "Here's to a year of collecting moments that make eternity jealous.",
+      "May this year bring you the clarity that you are enough - today, tomorrow, always.",
+      "Wishing you a year where your heart beats in rhythm with the universe's love song.",
+      "May the new year find you building bridges to tomorrow while burning none from yesterday.",
+      "Here's to a year of making your life a sanctuary where your soul can finally breathe.",
+      "May 2027 shower you with the kind of hope that becomes a self-fulfilling prophecy.",
+      "Wishing you a year where your scars tell stories of survival and your smile sings of thriving.",
+      "May this year be a love affair with the present moment and a courtship with your future.",
+      "Here's to a year of finding your voice in the silence and your strength in the struggle.",
+      "May the coming year bring you the freedom to outgrow, evolve, and become - wildly.",
+      "Wishing you a year where every small choice to love becomes a revolution.",
+      "May 2027 be the year you finally trust the timing of your own unfolding.",
+      "Here's to a year of writing your own permission slips for joy, rest, and wild dreams.",
+      "May this year bring you the gift of seeing yourself as the universe sees you - beloved.",
+      "Wishing you a year where hope is not a wish but a way of walking through the world.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in your truth.",
+      "Here's to a year of turning every wound into wisdom and every wonder into worship.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a symphony where you're the music, the magic, and the miracle.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the coming year bring you the courage to be the protagonist of your own masterpiece.",
+      "Wishing you a year where grace meets you at every door and hope at every window.",
+      "May 2027 be the year you realize the love you've been seeking has been in you all along.",
+      "Here's to a year of making your mess your ministry and your pain your platform.",
+      "May this year bring you the freedom to be a masterpiece in progress - frames optional.",
+      "Wishing you a year where your kindness creates constellations in someone's darkness.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Here's to a year of collecting sunsets like treasures and sunrises like promises.",
+      "May 2027 shower you with the realization that you are the gift you've been waiting for.",
+      "Wishing you a year where your heart stays tender in a world that tries to harden it.",
+      "May this year be a testament to the power of showing up, soft and strong, again and again.",
+      "Here's to a year of finding your rhythm in the chaos and your song in the silence.",
+      "May the coming year bring you the kind of love that feels like remembering who you are.",
+      "Wishing you a year where every breath is a rebellion against despair and a vote for wonder.",
+      "May 2027 be the year you stop asking 'what if' and start living 'what is' - beautifully.",
+      "Here's to a year of writing a story so brave it makes your ancestors proud.",
+      "May this year bring you the gift of knowing you are not too much - you are exactly enough.",
+      "Wishing you a year where your light doesn't apologize for its brightness.",
+      "May the new year find you building a life that feels like coming home to yourself.",
+      "Here's to a year of trading perfection for presence and finding the holy in the holes.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Wishing you a year where hope is your compass, love your map, and joy your destination.",
+      "May this year be a celebration of the miracle that is you - today and every day.",
+      "Here's to a year of finding the sacred in your struggles and the holy in your healing.",
+      "May the coming year bring you the peace that comes from trusting your own wild heart.",
+      "Wishing you a year where your 'someday' arrives wearing the shoes of 'today.'",
+      "May 2027 be the year you finally believe you deserve every sunset and every second chance.",
+      "Here's to a year of making your life a masterpiece of moments that matter.",
+      "May this year bring you the freedom to bloom where you're planted - wildly and without permission.",
+      "Wishing you a year where your resilience writes a legacy of quiet, fierce love.",
+      "May the new year find you rooted in grace, rising in courage, blooming in your truth.",
+      "Here's to a year of turning your wounds into windows where the light gets in.",
+      "May 2027 shower you with moments so beautiful they feel like grace made visible.",
+      "Wishing you a year where your kindness is a revolution and your compassion a culture.",
+      "May this year be a love letter to the person you're becoming, sealed with stardust.",
+      "Here's to a year of finding your tribe, your truth, and your way back to yourself.",
+      "May the coming year bring you the courage to choose yourself - first, always, fiercely.",
+      "Wishing you a year where every ending is a comma, not a period, in your beautiful story.",
+      "May 2027 be the year you realize you are the magic, the medicine, and the miracle.",
+      "Here's to a year of writing your own definition of success and living it out loud.",
+      "May this year bring you the gift of presence - the greatest present you'll ever give.",
+      "Wishing you a year where wonder is your default and gratitude your superpower.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Here's to a year of collecting moments like seashells - each perfect, all precious.",
+      "May 2027 gift you the clarity that you are not behind - you're becoming, beautifully.",
+      "Wishing you a year where love is the answer, the question, and the journey home.",
+      "May this year be a symphony of second chances and a masterpiece of new beginnings.",
+      "Here's to a year of finding the extraordinary in your ordinary and the sacred in your steps.",
+      "May the coming year bring you the freedom to be unfinished and the grace to keep going.",
+      "Wishing you a year where your heart's capacity for wonder expands beyond measure.",
+      "May 2027 be the year you stop waiting for 'ready' and start living 'now' - wildly.",
+      "Here's to a year of making your mess your message and your pain your purpose.",
+      "May this year bring you the kind of hope that anchors your soul in every storm.",
+      "Wishing you a year where your vulnerability becomes your greatest victory.",
+      "May the new year find you brave, becoming, and beautifully, unapologetically YOU.",
+      "Here's to a year of turning every scar into a star and every wound into wisdom.",
+      "May 2027 shower you with the peace that comes from knowing you are deeply, wildly loved.",
+      "Wishing you a year where your life becomes a sanctuary for your soul and a haven for hearts.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of finding your rhythm, your reason, and your way home to yourself.",
+      "May the coming year bring you moments so sweet they heal the memory of every bitter day.",
+      "Wishing you a year where hope is not a feather but a fortress built in your chest.",
+      "May 2027 be the year you realize the love you seek has been within you all along.",
+      "Here's to a year of making your heart a home where grace always finds a welcome.",
+      "May this year bring you the gift of seeing yourself through eyes of infinite love.",
+      "Wishing you a year where every sunrise whispers 'begin again' and you believe it.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in your truth.",
+      "Here's to a year of writing a story so radiant it lights the path for others still walking.",
+      "May 2027 gift you the peace that passes understanding and the joy that defies all gravity.",
+      "Wishing you a year where your cup overflows with the finest vintage of grace.",
+      "May this year be a love affair with the present moment and a promise to your future.",
+      "Here's to a year of finding the holy in your healing and the sacred in your survival.",
+      "May the coming year bring you the courage to choose joy like it's your birthright.",
+      "Wishing you a year where kindness is your currency, compassion your culture, love your language.",
+      "May 2027 be the year you stop surviving and start thriving in glorious, messy color.",
+      "Here's to a year of collecting moments that make eternity lean in with envy.",
+      "May this year bring you the clarity: you are enough - today, tomorrow, forever.",
+      "Wishing you a year where your heart beats in sync with the universe's love song.",
+      "May the new year find you building bridges to tomorrow while honoring the beauty of yesterday.",
+      "Here's to a year of making your life a sanctuary where your soul can finally, fully breathe.",
+      "May 2027 shower you with hope that becomes a self-fulfilling prophecy of beauty.",
+      "Wishing you a year where your scars tell stories of survival and your smile sings of thriving.",
+      "May this year be a courtship with your destiny and a love affair with your becoming.",
+      "Here's to a year of finding your voice in the silence and your strength in the softness.",
+      "May the coming year bring you the freedom to outgrow, evolve, and become - wildly.",
+      "Wishing you a year where every small choice to love becomes a quiet revolution.",
+      "May 2027 be the year you finally trust the divine timing of your own unfolding.",
+      "Here's to a year of writing your own permission slips for rest, joy, and wild dreams.",
+      "May this year bring you the gift of seeing yourself as the cosmos sees you - beloved.",
+      "Wishing you a year where hope is not a wish but a way of walking through the world.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in your truth.",
+      "Here's to a year of turning every wound into wisdom and every wonder into worship.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a symphony where you are the music, the magic, and the miracle.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the coming year bring you the courage to be the author of your own masterpiece.",
+      "Wishing you a year where grace meets you at every door and hope at every window.",
+      "May 2027 be the year you realize the love you've been seeking has been in you all along.",
+      "Here's to a year of making your mess your ministry and your pain your platform for healing.",
+      "May this year bring you the freedom to be a masterpiece in progress - frames optional.",
+      "Wishing you a year where your kindness creates constellations in someone else's darkness.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Here's to a year of collecting sunsets like treasures and sunrises like sacred promises.",
+      "May 2027 shower you with the realization that YOU are the gift you've been waiting for.",
+      "Wishing you a year where your heart stays tender in a world that tries to harden it.",
+      "May this year be a testament to the power of showing up - soft and strong, again and again.",
+      "Here's to a year of finding your rhythm in the chaos and your song in the silence.",
+      "May the coming year bring you the kind of love that feels like remembering who you are.",
+      "Wishing you a year where every breath is a rebellion against despair and a vote for wonder.",
+      "May 2027 be the year you stop asking 'what if' and start living 'what is' - beautifully.",
+      "Here's to a year of writing a story so brave it makes your ancestors proud and your descendants grateful.",
+      "May this year bring you the gift of knowing you are not too much - you are exactly enough.",
+      "Wishing you a year where your light doesn't apologize for its brightness or its reach.",
+      "May the new year find you building a life that feels like coming home to your own soul.",
+      "Here's to a year of trading perfection for presence and finding the holy in the holes.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Wishing you a year where hope is your compass, love your map, and joy your destination.",
+      "May this year be a celebration of the miracle that is you - today, tomorrow, always.",
+      "Here's to a year of finding the sacred in your struggles and the holy in your healing.",
+      "May the coming year bring you the peace that comes from trusting your own wild heart.",
+      "Wishing you a year where your 'someday' arrives wearing the comfortable shoes of 'today.'",
+      "May 2027 be the year you finally believe you deserve every sunset and every second chance.",
+      "Here's to a year of making your life a masterpiece of moments that truly matter.",
+      "May this year bring you the freedom to bloom where you're planted - wildly, without permission.",
+      "Wishing you a year where your resilience writes a legacy of quiet, fierce, faithful love.",
+      "May the new year find you rooted in grace, rising in courage, blooming in your truth.",
+      "Here's to a year of turning every wound into a window where the light pours in.",
+      "May 2027 shower you with moments so beautiful they feel like grace made visible.",
+      "Wishing you a year where your kindness is a revolution and your compassion a culture.",
+      "May this year be a love letter to the person you're becoming, sealed with stardust.",
+      "Here's to a year of finding your tribe, your truth, and your way back to yourself.",
+      "May the coming year bring you the courage to choose yourself - first, always, fiercely.",
+      "Wishing you a year where every ending is a comma, not a period, in your beautiful story.",
+      "May 2027 be the year you realize you are the magic, the medicine, and the miracle.",
+      "Here's to a year of writing your own definition of success and living it out loud.",
+      "May this year bring you the gift of presence - the greatest present you'll ever give.",
+      "Wishing you a year where wonder is your default setting and gratitude your superpower.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Here's to a year of collecting moments like seashells - each perfect, all precious.",
+      "May 2027 gift you the clarity that you are not behind - you're becoming, beautifully.",
+      "Wishing you a year where love is the answer, the question, and the journey home.",
+      "May this year be a symphony of second chances and a masterpiece of new beginnings.",
+      "Here's to a year of finding the extraordinary in your ordinary and the sacred in your steps.",
+      "May the coming year bring you the freedom to be unfinished and the grace to keep going.",
+      "Wishing you a year where your heart's capacity for wonder expands beyond all measure.",
+      "May 2027 be the year you stop waiting for 'ready' and start living 'now' - wildly.",
+      "Here's to a year of making your mess your message and your pain your purpose.",
+      "May this year bring you the kind of hope that anchors your soul in every storm.",
+      "Wishing you a year where your vulnerability becomes your greatest victory.",
+      "May the new year find you brave, becoming, and beautifully, unapologetically YOU.",
+      "Here's to a year of turning every scar into a star and every wound into wisdom.",
+      "May 2027 shower you with the peace that comes from knowing you are deeply, wildly loved.",
+      "Wishing you a year where your life becomes a sanctuary for your soul and a haven for hearts.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of finding your rhythm, your reason, and your way home to yourself.",
+      "May the coming year bring you moments so sweet they heal the memory of every bitter day.",
+      "Wishing you a year where hope is not a feather but a fortress built in your chest.",
+      "May 2027 be the year you realize the love you seek has been within you all along.",
+      "Here's to a year of making your heart a home where grace always finds a welcome.",
+      "May this year bring you the gift of seeing yourself through eyes of infinite love.",
+      "Wishing you a year where every sunrise whispers 'begin again' and you believe it.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in your truth.",
+      "Here's to a year of writing a story so radiant it lights the path for others still walking.",
+      "May 2027 gift you the peace that passes understanding and the joy that defies all gravity.",
+      "Wishing you a year where your cup overflows with the finest vintage of grace.",
+      "May this year be a love affair with the present moment and a promise to your future.",
+      "Here's to a year of finding the holy in your healing and the sacred in your survival.",
+      "May the coming year bring you the courage to choose joy like it's your birthright.",
+      "Wishing you a year where kindness is your currency, compassion your culture, love your language.",
+      "May 2027 be the year you stop surviving and start thriving in glorious, messy color.",
+      "Here's to a year of collecting moments that make eternity lean in with envy.",
+      "May this year bring you the clarity: you are enough - today, tomorrow, forever.",
+      "Wishing you a year where your heart beats in sync with the universe's love song.",
+      "May the new year find you building bridges to tomorrow while honoring the beauty of yesterday.",
+      "Here's to a year of making your life a sanctuary where your soul can finally, fully breathe.",
+      "May 2027 shower you with hope that becomes a self-fulfilling prophecy of beauty.",
+      "Wishing you a year where your scars tell stories of survival and your smile sings of thriving.",
+      "May this year be a courtship with your destiny and a love affair with your becoming.",
+      "Here's to a year of finding your voice in the silence and your strength in the softness.",
+      "May the coming year bring you the freedom to outgrow, evolve, and become - wildly.",
+      "Wishing you a year where every small choice to love becomes a quiet revolution.",
+      "May 2027 be the year you finally trust the divine timing of your own unfolding.",
+      "Here's to a year of writing your own permission slips for rest, joy, and wild dreams.",
+      "May this year bring you the gift of seeing yourself as the cosmos sees you - beloved.",
+      "Wishing you a year where hope is not a wish but a way of walking through the world.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in your truth.",
+      "Here's to a year of turning every wound into wisdom and every wonder into worship.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a symphony where you are the music, the magic, and the miracle.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the coming year bring you the courage to be the author of your own masterpiece.",
+      "Wishing you a year where grace meets you at every door and hope at every window.",
+      "May 2027 be the year you realize the love you've been seeking has been in you all along.",
+      "Here's to a year of making your mess your ministry and your pain your platform for healing.",
+      "May this year bring you the freedom to be a masterpiece in progress - frames optional.",
+      "Wishing you a year where your kindness creates constellations in someone else's darkness.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Here's to a year of collecting sunsets like treasures and sunrises like sacred promises.",
+      "May 2027 shower you with the realization that YOU are the gift you've been waiting for.",
+      "Wishing you a year where your heart stays tender in a world that tries to harden it.",
+      "May this year be a testament to the power of showing up - soft and strong, again and again.",
+      "Here's to a year of finding your rhythm in the chaos and your song in the silence.",
+      "May the coming year bring you the kind of love that feels like remembering who you are.",
+      "Wishing you a year where every breath is a rebellion against despair and a vote for wonder.",
+      "May 2027 be the year you stop asking 'what if' and start living 'what is' - beautifully.",
+      "Here's to a year of writing a story so brave it makes your ancestors proud and your descendants grateful.",
+      "May this year bring you the gift of knowing you are not too much - you are exactly enough.",
+      "Wishing you a year where your light doesn't apologize for its brightness or its reach.",
+      "May the new year find you building a life that feels like coming home to your own soul.",
+      "Here's to a year of trading perfection for presence and finding the holy in the holes.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Wishing you a year where every step forward is a victory worth celebrating.",
+      "May the coming year bring you the clarity that your worth was never up for debate.",
+      "Here's to a year of collecting moments that make your heart swell with gratitude.",
+      "May 2027 be the year you finally forgive yourself for not knowing what you didn't know.",
+      "Wishing you a year where your intuition becomes your most trusted compass.",
+      "May this year bring you the freedom to rest without guilt and dream without limits.",
+      "Here's to a year of finding your voice in rooms where you once felt small.",
+      "May the coming year gift you the courage to say 'this is me' without apology.",
+      "Wishing you a year where healing happens in the quiet moments between breaths.",
+      "May 2027 shower you with the peace that comes from living in alignment.",
+      "Here's to a year of turning your 'I can't' into 'I'm learning how.'",
+      "May this year bring you friends who celebrate your wins like their own.",
+      "Wishing you a year where your boundaries are respected and your energy protected.",
+      "May the new year find you choosing joy like it's a daily practice, not a prize.",
+      "Here's to a year of making peace with the timeline you're on.",
+      "May 2027 be the year you stop explaining and start embodying.",
+      "Wishing you a year where every sunrise feels like a personal invitation.",
+      "May this year bring you the kind of love that feels like remembering home.",
+      "Here's to a year of collecting evidence that you're exactly where you need to be.",
+      "May the coming year gift you the clarity that your sensitivity is your strength.",
+      "Wishing you a year where your dreams are too big for your comfort zone.",
+      "May 2027 shower you with moments that prove magic is real and it's you.",
+      "Here's to a year of finding the extraordinary in your own reflection.",
+      "May this year bring you the courage to be the main character of your life.",
+      "Wishing you a year where hope is not a visitor but a permanent resident.",
+      "May the new year find you building a legacy of kindness, one moment at a time.",
+      "Here's to a year of trading 'what will they think' for 'what do I need.'",
+      "May 2027 be the year you realize your enoughness was never conditional.",
+      "Wishing you a year where your heart stays open despite every reason to close.",
+      "May this year bring you the gift of seeing yourself through lenses of love.",
+      "Here's to a year of finding your rhythm in the mess and your magic in the mundane.",
+      "May the coming year bring you the freedom to outgrow without guilt.",
+      "Wishing you a year where your resilience writes a story of quiet triumph.",
+      "May 2027 gift you the peace that comes from trusting your own becoming.",
+      "Here's to a year of making your life a sanctuary your soul recognizes.",
+      "Wishing you a year where every 'no' protects a more beautiful 'yes.'",
+      "May this year bring you the clarity that you are the architect of your joy.",
+      "Here's to a year of collecting sunsets like proof that endings can be gorgeous.",
+      "May 2027 be the year you finally believe you deserve your own devotion.",
+      "Wishing you a year where your light illuminates paths you'll never walk.",
+      "May the new year find you rooted in grace, rising in courage, blooming in truth.",
+      "Here's to a year of turning your wounds into wisdom and your wonder into worship.",
+      "May this year bring you the freedom to be a masterpiece still in progress.",
+      "Wishing you a year where kindness is your rebellion and compassion your culture.",
+      "May 2027 shower you with the realization that you are the miracle you sought.",
+      "Here's to a year of writing a love letter to the person you're becoming.",
+      "May the coming year bring you moments so sweet they rewrite the bitter days.",
+      "Wishing you a year where your cup overflows with the vintage of grace.",
+      "May this year be a symphony where you're the music, the magic, the miracle.",
+      "Here's to a year of finding the sacred in your ordinary and the holy in your healing.",
+      "May 2027 be the year you stop surviving and start thriving in wild color.",
+      "Wishing you a year where your presence heals rooms you simply walk into.",
+      "May this year bring you the courage to choose yourself, first and fiercely.",
+      "Here's to a year of collecting moments that make eternity lean in with envy.",
+      "May the new year find you dancing with your shadows and dining with your light.",
+      "Wishing you a year where hope is not a feather but a fortress in your chest.",
+      "May 2027 gift you the clarity: you are enough - today, tomorrow, forever.",
+      "Here's to a year of making your mess your ministry and your pain your platform.",
+      "May the coming year bring you the freedom to bloom where you're planted.",
+      "Wishing you a year where your vulnerability becomes your greatest victory.",
+      "May this year be a testament to the power of showing up, soft and strong.",
+      "Here's to a year of finding your tribe, your truth, your way back to you.",
+      "May 2027 shower you with moments that feel like grace made visible.",
+      "Wishing you a year where your heart beats in rhythm with the universe's song.",
+      "May this year bring you the gift of presence - the greatest present of all.",
+      "Here's to a year of turning every scar into a star, every wound into wisdom.",
+      "May the new year find you brave, becoming, beautifully unapologetically YOU.",
+      "Wishing you a year where wonder is your default and gratitude your superpower.",
+      "May 2027 be the year you realize the love you seek has been in you all along.",
+      "Here's to a year of writing your own permission slips for joy, rest, wild dreams.",
+      "May the coming year bring you the peace that passes all understanding.",
+      "Wishing you a year where your life becomes a love letter to becoming.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that's you.",
+      "Here's to a year of finding the extraordinary hiding in your ordinary days.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Wishing you a year where every breath is a rebellion against despair.",
+      "May this year bring you the clarity that your value isn't your productivity.",
+      "Here's to a year of collecting moments money can't buy and time can't steal.",
+      "May the new year find you rooted in your worth, rising in your power.",
+      "Wishing you a year where your kindness creates constellations in darkness.",
+      "May 2027 shower you with the realization that YOU are the gift you've waited for.",
+      "Here's to a year of making your heart a home where grace always finds welcome.",
+      "May the coming year bring you the freedom to be unfinished and keep going.",
+      "Wishing you a year where hope is your compass, love your map, joy your destination.",
+      "May this year be a love affair with the present moment, a promise to your future.",
+      "Here's to a year of finding your voice in the silence, your strength in the softness.",
+      "May 2027 be the year you finally trust the divine timing of your unfolding.",
+      "Wishing you a year where your light doesn't apologize for its brightness.",
+      "May this year bring you the gift of seeing yourself as the cosmos sees you - beloved.",
+      "Here's to a year of trading perfection for presence, finding holy in the holes.",
+      "May the new year find you building a life that feels like coming home to you.",
+      "Wishing you a year where every sunrise whispers 'begin again' and you believe it.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Here's to a year of writing a story so radiant it lights paths for others.",
+      "May the coming year bring you moments so beautiful they feel like miracles.",
+      "Wishing you a year where your cup overflows with the finest vintage of grace.",
+      "May this year be a symphony of second chances, a masterpiece of new beginnings.",
+      "Here's to a year of finding the sacred in your struggles, the holy in your healing.",
+      "May 2027 be the year you stop waiting for 'ready' and start living 'now.'",
+      "Wishing you a year where your resilience writes a legacy of quiet, fierce love.",
+      "May this year bring you the courage to choose joy like it's your birthright.",
+      "Here's to a year of collecting sunsets like treasures, sunrises like promises.",
+      "May the new year find you dancing in the kitchen of your life at midnight.",
+      "Wishing you a year where wonder walks beside you and gratitude guides your way.",
+      "May 2027 shower you with hope that becomes a self-fulfilling prophecy of beauty.",
+      "Here's to a year of turning your wounds into windows where the light pours in.",
+      "May the coming year bring you the kind of love that feels like remembering.",
+      "Wishing you a year where your 'someday' arrives wearing the shoes of 'today.'",
+      "May this year be a testament to the miracle that is you - today, always.",
+      "Here's to a year of making your mess your message, your pain your purpose.",
+      "May 2027 gift you the clarity that you are not behind - you're becoming.",
+      "Wishing you a year where your heart's capacity for wonder expands beyond measure.",
+      "May this year bring you the freedom to bloom wildly, without permission.",
+      "Here's to a year of finding your rhythm in the chaos, your song in the silence.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where kindness is your currency, compassion your culture.",
+      "May 2027 be the year you realize you are the magic, the medicine, the miracle.",
+      "Here's to a year of writing your own definition of success and living it loud.",
+      "May the coming year bring you the gift of presence - in your life, your love, your now.",
+      "Wishing you a year where every small choice to love becomes a revolution.",
+      "May this year be a celebration of the masterpiece you are and the miracle you're becoming.",
+      "Here's to a year of finding the extraordinary in your ordinary, the sacred in your steps.",
+      "May 2027 shower you with the peace that comes from trusting your wild heart.",
+      "Wishing you a year where grace meets you at every door, hope at every window.",
+      "May this year bring you the freedom to outgrow, evolve, become - wildly.",
+      "Here's to a year of making your life a sanctuary where your soul can breathe.",
+      "May the new year find you rooted in grace, rising in courage, blooming in truth.",
+      "Wishing you a year where your vulnerability becomes your greatest victory.",
+      "May 2027 be the year you finally believe you deserve every good thing coming.",
+      "Here's to a year of collecting moments that make eternity jealous.",
+      "May the coming year bring you the courage to color outside every line.",
+      "Wishing you a year where your light shines to guide, not to blind.",
+      "May this year be a love letter to the person you're becoming, sealed with stardust.",
+      "Here's to a year of finding your tribe, your truth, your way home to yourself.",
+      "May 2027 gift you the peace that passes understanding, the joy that defies gravity.",
+      "Wishing you a year where your cup runneth over with the wine of wonder.",
+      "May this year bring you the clarity: you are enough - today, tomorrow, forever.",
+      "Here's to a year of turning every wound into wisdom, every wonder into worship.",
+      "May the new year find you building bridges to tomorrow, burning none from yesterday.",
+      "Wishing you a year where your kindness is a rebellion against a cruel world.",
+      "May 2027 shower you with moments that prove you are the miracle you've waited for.",
+      "Here's to a year of making your heart a home where love always finds welcome.",
+      "May the coming year bring you the freedom to be gloriously, unapologetically YOU.",
+      "Wishing you a year where hope is not a wish but a way of walking the world.",
+      "May this year be a symphony where you're the music, the magic, the miracle.",
+      "Here's to a year of finding the holy in your healing, the sacred in your survival.",
+      "May 2027 be the year you stop surviving and start thriving in glorious color.",
+      "Wishing you a year where your resilience becomes someone else's reason to hope.",
+      "May this year bring you the gift of seeing yourself through eyes of infinite love.",
+      "Here's to a year of trading 'I have to' for 'I get to' and watching everything change.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Wishing you a year where your 'someday' becomes your 'day one' - today.",
+      "May 2027 gift you the courage to be the author of your own masterpiece.",
+      "Here's to a year of writing a story so brave it makes ancestors proud, descendants grateful.",
+      "May the coming year bring you moments so sweet they heal every bitter yesterday.",
+      "Wishing you a year where your heart stays tender in a world that hardens.",
+      "May this year be a testament to the power of showing up, again and again.",
+      "Here's to a year of finding your rhythm, your reason, your way home to you.",
+      "May 2027 shower you with the realization that YOU are the gift, the grace, the glory.",
+      "Wishing you a year where every breath is a prayer, every step a dance.",
+      "May this year bring you the freedom to bloom where you're planted - wildly.",
+      "Here's to a year of turning your scars into constellations mapping your survival.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where love is the language, kindness the currency, grace the goal.",
+      "May 2027 be the year you finally exhale into the life you've been dreaming of.",
+      "Here's to a year of making your mess your ministry and your pain your platform.",
+      "May the coming year bring you the clarity that your sensitivity is your superpower.",
+      "Wishing you a year where your presence heals rooms you walk into silently.",
+      "May this year be a love affair with the present, a courtship with your future.",
+      "Here's to a year of finding the extraordinary hiding in plain sight, in your ordinary.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of collecting moments like seashells - each perfect, all precious.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every sunrise paints hope across your sky.",
+      "May the coming year bring you the courage to begin again, as many times as needed.",
+      "Here's to a year of turning pages with anticipation, not anxiety.",
+      "May 2027 shower you with moments that feel like magic made visible.",
+      "Wishing you a year where your heart stays soft in a world that tries to harden it.",
+      "May this year bring you the clarity that your enoughness was never up for debate.",
+      "Here's to a year of finding your rhythm in the chaos and your song in the silence.",
+      "May the new year find you rooted in grace, rising in courage, blooming in truth.",
+      "Wishing you a year where kindness is your currency and compassion your culture.",
+      "May 2027 be the year you finally trust the divine timing of your own unfolding.",
+      "Here's to a year of writing your own permission slips for joy, rest, and wild dreams.",
+      "May the coming year bring you the gift of seeing yourself as the cosmos sees you - beloved.",
+      "Wishing you a year where hope is not a wish but a way of walking through the world.",
+      "May this year be a symphony where you are the music, the magic, and the miracle.",
+      "Here's to a year of finding the sacred in your struggles and the holy in your healing.",
+      "May 2027 gift you the peace that passes understanding and the joy that defies gravity.",
+      "Wishing you a year where your cup overflows with the finest vintage of grace.",
+      "May this year bring you the freedom to bloom where you're planted - wildly.",
+      "Here's to a year of collecting sunsets like treasures and sunrises like promises.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Wishing you a year where wonder walks beside you and gratitude guides your way.",
+      "May 2027 shower you with the realization that YOU are the gift you've been waiting for.",
+      "Here's to a year of making your heart a home where grace always finds welcome.",
+      "May the coming year bring you the freedom to be unfinished and the grace to keep going.",
+      "Wishing you a year where every breath is a rebellion against despair and a vote for wonder.",
+      "May this year be a testament to the power of showing up, soft and strong, again and again.",
+      "Here's to a year of finding your tribe, your truth, your way back to yourself.",
+      "May 2027 be the year you realize the love you seek has been within you all along.",
+      "Wishing you a year where your vulnerability becomes your greatest victory.",
+      "May this year bring you the courage to choose yourself - first, always, fiercely.",
+      "Here's to a year of turning every wound into wisdom and every wonder into worship.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where your light doesn't apologize for its brightness or its reach.",
+      "May the coming year bring you the clarity that you are not behind - you're becoming.",
+      "Here's to a year of writing a story so radiant it lights the path for others still walking.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of finding the extraordinary in your ordinary and the sacred in your steps.",
+      "May 2027 shower you with moments so beautiful they feel like grace made visible.",
+      "Wishing you a year where your resilience writes a legacy of quiet, fierce love.",
+      "May this year bring you the freedom to outgrow, evolve, and become - wildly.",
+      "Here's to a year of making your mess your ministry and your pain your platform.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where every small choice to love becomes a quiet revolution.",
+      "May 2027 be the year you finally believe you deserve every sunset and second chance.",
+      "Here's to a year of collecting moments that make eternity lean in with envy.",
+      "May the coming year bring you the kind of love that feels like remembering home.",
+      "Wishing you a year where your heart beats in rhythm with the universe's love song.",
+      "May this year be a love affair with the present moment, a promise to your future.",
+      "Here's to a year of finding your voice in the silence and your strength in the softness.",
+      "May 2027 shower you with hope that becomes a self-fulfilling prophecy of beauty.",
+      "Wishing you a year where your scars tell stories of survival and your smile sings of thriving.",
+      "May this year bring you the gift of presence - the greatest present you'll ever give.",
+      "Here's to a year of turning your wounds into windows where the light pours in.",
+      "May the new year find you building bridges to tomorrow while honoring yesterday's beauty.",
+      "Wishing you a year where wonder is your default setting and gratitude your superpower.",
+      "May 2027 be the year you stop surviving and start thriving in glorious, messy color.",
+      "Here's to a year of making your life a sanctuary where your soul can finally breathe.",
+      "May the coming year bring you the courage to color outside every line that confined you.",
+      "Wishing you a year where your kindness creates constellations in someone's darkness.",
+      "May this year be a masterpiece painted with the colors of courage and grace.",
+      "Here's to a year of finding your people, your purpose, your peace - in that order.",
+      "May 2027 gift you the clarity that your sensitivity is your superpower, not weakness.",
+      "Wishing you a year where your presence heals rooms you simply walk into.",
+      "May this year bring you the freedom to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of trading perfection for presence and finding the holy in the holes.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Wishing you a year where your 'someday' becomes your 'day one' - starting today.",
+      "May 2027 be the year you realize you are the magic, the medicine, and the miracle.",
+      "Here's to a year of writing your own definition of success and living it out loud.",
+      "May the coming year bring you the gift of seeing yourself through eyes of infinite love.",
+      "Wishing you a year where every ending is a comma, not a period, in your story.",
+      "May this year be a symphony of second chances and a masterpiece of new beginnings.",
+      "Here's to a year of finding the sacred in your chaos and the holy in your healing.",
+      "May 2027 shower you with the peace that comes from trusting your own wild heart.",
+      "Wishing you a year where grace meets you at every door and hope at every window.",
+      "May this year bring you the courage to choose joy like it's your birthright.",
+      "Here's to a year of collecting moments that money can't buy and time can't steal.",
+      "May the new year find you rooted in love, rising in faith, reaching for joy.",
+      "Wishing you a year where your heart's capacity for wonder expands beyond measure.",
+      "May 2027 be the year you finally exhale into the life you've been dreaming of.",
+      "Here's to a year of building a legacy written in kindness and sealed with love.",
+      "May the coming year bring you the freedom to bloom wildly, without permission.",
+      "Wishing you a year where your vulnerability becomes your victory, your truth your triumph.",
+      "May this year bring you the clarity that you are enough - today, tomorrow, forever.",
+      "Here's to a year of making your mess your message and your pain your purpose.",
+      "May 2027 gift you the peace that passes understanding, the joy that defies gravity.",
+      "Wishing you a year where your life becomes a sanctuary for your soul and haven for hearts.",
+      "May this year be a celebration of the miracle that is you - today, tomorrow, always.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every breath is a prayer and every step a dance.",
+      "May the coming year bring you the kind of hope that anchors your soul in storms.",
+      "Here's to a year of turning your scars into stars and your wounds into wisdom.",
+      "May 2027 shower you with moments that prove magic is real - and it's YOU.",
+      "Wishing you a year where your light shines not to blind but to guide others home.",
+      "May this year be a love letter to the person you're becoming, sealed with stardust.",
+      "Here's to a year of finding your rhythm, your reason, your way home to yourself.",
+      "May 2027 be the year you realize the love you've been seeking has been in you all along.",
+      "Wishing you a year where your cup runneth over with the wine of wonder and grace.",
+      "May this year bring you the freedom to be a masterpiece in progress - frames optional.",
+      "Here's to a year of collecting sunsets like stamps in a passport to joy.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where kindness is your rebellion and compassion your culture.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of writing a story so brave it makes ancestors proud, descendants grateful.",
+      "May the coming year bring you moments so sweet they heal every bitter yesterday.",
+      "Wishing you a year where your heart stays tender in a world that tries to harden it.",
+      "May this year be a testament to the power of showing up, again and again.",
+      "Here's to a year of finding your tribe, your truth, your way back to you.",
+      "May 2027 shower you with the realization that YOU are the gift, the grace, the glory.",
+      "Wishing you a year where wonder is your compass, love your map, joy your destination.",
+      "May this year bring you the gift of seeing yourself as the universe sees you - beloved.",
+      "Here's to a year of turning every wound into wisdom, every wonder into worship.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Wishing you a year where your resilience becomes someone else's reason to hope.",
+      "May 2027 be the year you finally trust the timing of your own beautiful unfolding.",
+      "Here's to a year of making your heart a home where love always finds welcome.",
+      "May the coming year bring you the clarity that your value isn't your productivity.",
+      "Wishing you a year where your presence is the greatest present you give.",
+      "May this year be a symphony where you're the music, the magic, the miracle.",
+      "Here's to a year of finding the holy in your healing and the sacred in your survival.",
+      "May 2027 shower you with the peace that comes from knowing you are deeply loved.",
+      "Wishing you a year where your 'someday' arrives wearing the comfortable shoes of 'today.'",
+      "May this year bring you the freedom to outgrow, evolve, become - wildly and without apology.",
+      "Here's to a year of collecting moments like seashells - each perfect, all precious.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every sunrise whispers 'begin again' and you believe it.",
+      "May the coming year bring you the courage to be the author of your own masterpiece.",
+      "Here's to a year of turning your wounds into windows where the light pours in.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of finding the extraordinary in your ordinary and the sacred in your steps.",
+      "May 2027 shower you with moments so beautiful they feel like grace made visible.",
+      "Wishing you a year where your resilience writes a legacy of quiet, fierce love.",
+      "May this year bring you the freedom to outgrow, evolve, and become - wildly.",
+      "Here's to a year of making your mess your ministry and your pain your platform.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where every small choice to love becomes a quiet revolution.",
+      "May 2027 be the year you finally believe you deserve every sunset and second chance.",
+      "Here's to a year of collecting moments that make eternity lean in with envy.",
+      "May the coming year bring you the kind of love that feels like remembering home.",
+      "Wishing you a year where your heart beats in rhythm with the universe's love song.",
+      "May this year be a love affair with the present moment, a promise to your future.",
+      "Here's to a year of finding your voice in the silence and your strength in the softness.",
+      "May 2027 shower you with hope that becomes a self-fulfilling prophecy of beauty.",
+      "Wishing you a year where your scars tell stories of survival and your smile sings of thriving.",
+      "May this year bring you the gift of presence - the greatest present you'll ever give.",
+      "Here's to a year of turning your wounds into windows where the light pours in.",
+      "May the new year find you building bridges to tomorrow while honoring yesterday's beauty.",
+      "Wishing you a year where wonder is your default setting and gratitude your superpower.",
+      "May 2027 be the year you stop surviving and start thriving in glorious, messy color.",
+      "Here's to a year of making your life a sanctuary where your soul can finally breathe.",
+      "May the coming year bring you the courage to color outside every line that confined you.",
+      "Wishing you a year where your kindness creates constellations in someone's darkness.",
+      "May this year be a masterpiece painted with the colors of courage and grace.",
+      "Here's to a year of finding your people, your purpose, your peace - in that order.",
+      "May 2027 gift you the clarity that your sensitivity is your superpower, not weakness.",
+      "Wishing you a year where your presence heals rooms you simply walk into.",
+      "May this year bring you the freedom to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of trading perfection for presence and finding the holy in the holes.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Wishing you a year where your 'someday' becomes your 'day one' - starting today.",
+      "May 2027 be the year you realize you are the magic, the medicine, and the miracle.",
+      "Here's to a year of writing your own definition of success and living it out loud.",
+      "May the coming year bring you the gift of seeing yourself through eyes of infinite love.",
+      "Wishing you a year where every ending is a comma, not a period, in your story.",
+      "May this year be a symphony of second chances and a masterpiece of new beginnings.",
+      "Here's to a year of finding the sacred in your chaos and the holy in your healing.",
+      "May 2027 shower you with the peace that comes from trusting your own wild heart.",
+      "Wishing you a year where grace meets you at every door and hope at every window.",
+      "May this year bring you the courage to choose joy like it's your birthright.",
+      "Here's to a year of collecting moments that money can't buy and time can't steal.",
+      "May the new year find you rooted in love, rising in faith, reaching for joy.",
+      "Wishing you a year where your heart's capacity for wonder expands beyond measure.",
+      "May 2027 be the year you finally exhale into the life you've been dreaming of.",
+      "Here's to a year of building a legacy written in kindness and sealed with love.",
+      "May the coming year bring you the freedom to bloom wildly, without permission.",
+      "Wishing you a year where your vulnerability becomes your victory, your truth your triumph.",
+      "May this year bring you the clarity that you are enough - today, tomorrow, forever.",
+      "Here's to a year of making your mess your message and your pain your purpose.",
+      "May 2027 gift you the peace that passes understanding, the joy that defies gravity.",
+      "Wishing you a year where your life becomes a sanctuary for your soul and haven for hearts.",
+      "May this year be a celebration of the miracle that is you - today, tomorrow, always.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every breath is a prayer and every step a dance.",
+      "May the coming year bring you the kind of hope that anchors your soul in storms.",
+      "Here's to a year of turning your scars into stars and your wounds into wisdom.",
+      "May 2027 shower you with moments that prove magic is real - and it's YOU.",
+      "Wishing you a year where your light shines not to blind but to guide others home.",
+      "May this year be a love letter to the person you're becoming, sealed with stardust.",
+      "Here's to a year of finding your rhythm, your reason, your way home to yourself.",
+      "May 2027 be the year you realize the love you've been seeking has been in you all along.",
+      "Wishing you a year where your cup runneth over with the wine of wonder and grace.",
+      "May this year bring you the freedom to be a masterpiece in progress - frames optional.",
+      "Here's to a year of collecting sunsets like stamps in a passport to joy.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where kindness is your rebellion and compassion your culture.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of writing a story so brave it makes ancestors proud, descendants grateful.",
+      "May the coming year bring you moments so sweet they heal every bitter yesterday.",
+      "Wishing you a year where your heart stays tender in a world that tries to harden it.",
+      "May this year be a testament to the power of showing up, again and again.",
+      "Here's to a year of finding your tribe, your truth, your way back to you.",
+      "May 2027 shower you with the realization that YOU are the gift, the grace, the glory.",
+      "Wishing you a year where wonder is your compass, love your map, joy your destination.",
+      "May this year bring you the gift of seeing yourself as the universe sees you - beloved.",
+      "Here's to a year of turning every wound into wisdom, every wonder into worship.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Wishing you a year where your resilience becomes someone else's reason to hope.",
+      "May 2027 be the year you finally trust the timing of your own beautiful unfolding.",
+      "Here's to a year of making your heart a home where love always finds welcome.",
+      "May the coming year bring you the clarity that your value isn't your productivity.",
+      "Wishing you a year where your presence is the greatest present you give.",
+      "May this year be a symphony where you're the music, the magic, the miracle.",
+      "Here's to a year of finding the holy in your healing and the sacred in your survival.",
+      "May 2027 shower you with the peace that comes from knowing you are deeply loved.",
+      "Wishing you a year where your 'someday' arrives wearing the comfortable shoes of 'today.'",
+      "May this year bring you the freedom to outgrow, evolve, become - wildly and without apology.",
+      "Here's to a year of collecting moments like seashells - each perfect, all precious.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every sunrise paints possibility across your sky.",
+      "May the coming year bring you the courage to begin again, as many times as needed.",
+      "Here's to a year of turning pages with anticipation, not anxiety.",
+      "May 2027 shower you with moments that feel like magic made visible.",
+      "Wishing you a year where your heart stays soft in a world that tries to harden it.",
+      "May this year bring you the clarity that your enoughness was never up for debate.",
+      "Here's to a year of finding your rhythm in the chaos and your song in the silence.",
+      "May the new year find you rooted in grace, rising in courage, blooming in truth.",
+      "Wishing you a year where kindness is your currency and compassion your culture.",
+      "May 2027 be the year you finally trust the divine timing of your own unfolding.",
+      "Here's to a year of writing your own permission slips for joy, rest, and wild dreams.",
+      "May the coming year bring you the gift of seeing yourself as the cosmos sees you - beloved.",
+      "Wishing you a year where hope is not a wish but a way of walking through the world.",
+      "May this year be a symphony where you are the music, the magic, the miracle.",
+      "Here's to a year of finding the sacred in your struggles and the holy in your healing.",
+      "May 2027 gift you the peace that passes understanding and the joy that defies gravity.",
+      "Wishing you a year where your cup overflows with the finest vintage of grace.",
+      "May this year bring you the freedom to bloom where you're planted - wildly.",
+      "Here's to a year of collecting sunsets like treasures and sunrises like promises.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Wishing you a year where wonder walks beside you and gratitude guides your way.",
+      "May 2027 shower you with the realization that YOU are the gift you've been waiting for.",
+      "Here's to a year of making your heart a home where grace always finds welcome.",
+      "May the coming year bring you the freedom to be unfinished and the grace to keep going.",
+      "Wishing you a year where every breath is a rebellion against despair and a vote for wonder.",
+      "May this year be a testament to the power of showing up, soft and strong, again and again.",
+      "Here's to a year of finding your tribe, your truth, your way back to yourself.",
+      "May 2027 be the year you realize the love you seek has been within you all along.",
+      "Wishing you a year where your vulnerability becomes your greatest victory.",
+      "May this year bring you the courage to choose yourself - first, always, fiercely.",
+      "Here's to a year of turning every wound into wisdom and every wonder into worship.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where your light doesn't apologize for its brightness or its reach.",
+      "May the coming year bring you the clarity that you are not behind - you're becoming.",
+      "Here's to a year of writing a story so radiant it lights the path for others still walking.",
+      "May 2027 gift you the peace of knowing you are exactly where you're meant to be.",
+      "Wishing you a year where your life becomes a love letter to the art of becoming.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of finding the extraordinary in your ordinary and the sacred in your steps.",
+      "May 2027 shower you with moments so beautiful they feel like grace made visible.",
+      "Wishing you a year where your resilience writes a legacy of quiet, fierce love.",
+      "May this year bring you the freedom to outgrow, evolve, and become - wildly.",
+      "Here's to a year of making your mess your ministry and your pain your platform.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where every small choice to love becomes a quiet revolution.",
+      "May 2027 be the year you finally believe you deserve every sunset and second chance.",
+      "Here's to a year of collecting moments that make eternity lean in with envy.",
+      "May the coming year bring you the kind of love that feels like remembering home.",
+      "Wishing you a year where your heart beats in rhythm with the universe's love song.",
+      "May this year be a love affair with the present moment, a promise to your future.",
+      "Here's to a year of finding your voice in the silence and your strength in the softness.",
+      "May 2027 shower you with hope that becomes a self-fulfilling prophecy of beauty.",
+      "Wishing you a year where your scars tell stories of survival and your smile sings of thriving.",
+      "May this year bring you the gift of presence - the greatest present you'll ever give.",
+      "Here's to a year of turning your wounds into windows where the light pours in.",
+      "May the new year find you building bridges to tomorrow while honoring yesterday's beauty.",
+      "Wishing you a year where wonder is your default setting and gratitude your superpower.",
+      "May 2027 be the year you stop surviving and start thriving in glorious, messy color.",
+      "Here's to a year of making your life a sanctuary where your soul can finally breathe.",
+      "May the coming year bring you the courage to color outside every line that confined you.",
+      "Wishing you a year where your kindness creates constellations in someone's darkness.",
+      "May this year be a masterpiece painted with the colors of courage and grace.",
+      "Here's to a year of finding your people, your purpose, your peace - in that order.",
+      "May 2027 gift you the clarity that your sensitivity is your superpower, not weakness.",
+      "Wishing you a year where your presence heals rooms you simply walk into.",
+      "May this year bring you the freedom to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of trading perfection for presence and finding the holy in the holes.",
+      "May the new year find you dancing with your dreams and dining with your destiny.",
+      "Wishing you a year where your 'someday' becomes your 'day one' - starting today.",
+      "May 2027 be the year you realize you are the magic, the medicine, and the miracle.",
+      "Here's to a year of writing your own definition of success and living it out loud.",
+      "May the coming year bring you the gift of seeing yourself through eyes of infinite love.",
+      "Wishing you a year where every ending is a comma, not a period, in your story.",
+      "May this year be a symphony of second chances and a masterpiece of new beginnings.",
+      "Here's to a year of finding the sacred in your chaos and the holy in your healing.",
+      "May 2027 shower you with the peace that comes from trusting your own wild heart.",
+      "Wishing you a year where grace meets you at every door and hope at every window.",
+      "May this year bring you the courage to choose joy like it's your birthright.",
+      "Here's to a year of collecting moments that money can't buy and time can't steal.",
+      "May the new year find you rooted in love, rising in faith, reaching for joy.",
+      "Wishing you a year where your heart's capacity for wonder expands beyond measure.",
+      "May 2027 be the year you finally exhale into the life you've been dreaming of.",
+      "Here's to a year of building a legacy written in kindness and sealed with love.",
+      "May the coming year bring you the freedom to bloom wildly, without permission.",
+      "Wishing you a year where your vulnerability becomes your victory, your truth your triumph.",
+      "May this year bring you the clarity that you are enough - today, tomorrow, forever.",
+      "Here's to a year of making your mess your message and your pain your purpose.",
+      "May 2027 gift you the peace that passes understanding, the joy that defies gravity.",
+      "Wishing you a year where your life becomes a sanctuary for your soul and haven for hearts.",
+      "May this year be a celebration of the miracle that is you - today, tomorrow, always.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every breath is a prayer and every step a dance.",
+      "May the coming year bring you the kind of hope that anchors your soul in storms.",
+      "Here's to a year of turning your scars into stars and your wounds into wisdom.",
+      "May 2027 shower you with moments that prove magic is real - and it's YOU.",
+      "Wishing you a year where your light shines not to blind but to guide others home.",
+      "May this year be a love letter to the person you're becoming, sealed with stardust.",
+      "Here's to a year of finding your rhythm, your reason, your way home to yourself.",
+      "May 2027 be the year you realize the love you've been seeking has been in you all along.",
+      "Wishing you a year where your cup runneth over with the wine of wonder and grace.",
+      "May this year bring you the freedom to be a masterpiece in progress - frames optional.",
+      "Here's to a year of collecting sunsets like stamps in a passport to joy.",
+      "May the new year find you rooted in your worth, rising in your power, blooming in truth.",
+      "Wishing you a year where kindness is your rebellion and compassion your culture.",
+      "May 2027 gift you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of writing a story so brave it makes ancestors proud, descendants grateful.",
+      "May the coming year bring you moments so sweet they heal every bitter yesterday.",
+      "Wishing you a year where your heart stays tender in a world that tries to harden it.",
+      "May this year be a testament to the power of showing up, again and again.",
+      "Here's to a year of finding your tribe, your truth, your way back to you.",
+      "May 2027 shower you with the realization that YOU are the gift, the grace, the glory.",
+      "Wishing you a year where wonder is your compass, love your map, joy your destination.",
+      "May this year bring you the gift of seeing yourself as the universe sees you - beloved.",
+      "Here's to a year of turning every wound into wisdom, every wonder into worship.",
+      "May the new year find you dancing in the kitchen of your life at midnight, grateful.",
+      "Wishing you a year where your resilience becomes someone else's reason to hope.",
+      "May 2027 be the year you finally trust the timing of your own beautiful unfolding.",
+      "Here's to a year of making your heart a home where love always finds welcome.",
+      "May the coming year bring you the clarity that your value isn't your productivity.",
+      "Wishing you a year where your presence is the greatest present you give.",
+      "May this year be a symphony where you're the music, the magic, the miracle.",
+      "Here's to a year of finding the holy in your healing and the sacred in your survival.",
+      "May 2027 shower you with the peace that comes from knowing you are deeply loved.",
+      "Wishing you a year where your 'someday' arrives wearing the comfortable shoes of 'today.'",
+      "May this year bring you the freedom to outgrow, evolve, become - wildly and without apology.",
+      "Here's to a year of collecting moments like seashells - each perfect, all precious.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where every sunrise whispers 'you are enough' and you finally hear it.",
+      "May the coming year bring you the courage to be gloriously, unapologetically, magnificently YOU.",
+      "Here's to a year of writing a story so brave it makes your ancestors proud and descendants grateful.",
+      "May 2027 shower you with the peace that passes understanding and the joy that defies gravity.",
+      "Wishing you a year where your cup overflows with the finest vintage of grace.",
+      "May this year be a celebration of the perfectly imperfect masterpiece that is YOU.",
+      "Here's to a year of finding the extraordinary hiding in plain sight in your ordinary days.",
+      "May the new year find you brave, becoming, beautifully, unapologetically YOU.",
+      "Wishing you a year where your light becomes a lighthouse for those still in the storm.",
+      "May 2027 be the year you realize you were the miracle all along.",
+      "Here's to a year of trading fear for faith and watching miracles unfold.",
+      "May the coming year bring you the freedom to be exactly who you are - no apologies.",
+      "Wishing you a year where love is the answer, the question, and the journey home."
+    ];
+
+    // ============================================
+    // CONFIGURATION
+    // ============================================
+    const CARD_CONFIG = {
+      YEAR: 2027
+    };
+
+    // ============================================
+    // STATE
+    // ============================================
+    let currentQuote = '';
+    let senderName = '';
+    let recipientName = '';
+
+    // ============================================
+    // UTILITY FUNCTIONS
+    // ============================================
+    function getRandomQuote() {
+      const index = Math.floor(Math.random() * NEW_YEAR_QUOTES.length);
+      return NEW_YEAR_QUOTES[index];
+    }
+
+    function getUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        to: params.get('to'),
+        from: params.get('from'),
+        msg: params.get('msg'),
+        year: params.get('year')
+      };
+    }
+
+    function buildShareUrl(to, from, msg, year) {
+      const params = new URLSearchParams();
+      if (to) params.set('to', to);
+      if (from) params.set('from', from);
+      if (msg) params.set('msg', msg);
+      if (year) params.set('year', year);
+      return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('shareToast');
+      toast.textContent = message;
+      toast.classList.add('visible');
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 3000);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        // Fallback for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return true;
+        } catch (err) {
+          document.body.removeChild(textarea);
+          return false;
+        }
+      }
+    }
+
+    // ============================================
+    // NAME OVERLAY LOGIC
+    // ============================================
+    const nameOverlay = document.getElementById('nameOverlay');
+    const nameForm = document.getElementById('nameForm');
+    const senderInput = document.getElementById('senderName');
+    const recipientInput = document.getElementById('recipientName');
+    const senderError = document.getElementById('senderError');
+    const recipientError = document.getElementById('recipientError');
+    const card = document.getElementById('card');
+
+    function validateForm() {
+      let valid = true;
+      const senderVal = senderInput.value.trim();
+      const recipientVal = recipientInput.value.trim();
+
+      if (!senderVal) {
+        senderInput.classList.add('error');
+        senderError.classList.add('visible');
+        valid = false;
+      } else {
+        senderInput.classList.remove('error');
+        senderError.classList.remove('visible');
+      }
+
+      if (!recipientVal) {
+        recipientInput.classList.add('error');
+        recipientError.classList.add('visible');
+        valid = false;
+      } else {
+        recipientInput.classList.remove('error');
+        recipientError.classList.remove('visible');
+      }
+
+      return valid;
+    }
+
+    function hideNameOverlay() {
+      nameOverlay.classList.add('hidden');
+      setTimeout(() => {
+        nameOverlay.style.display = 'none';
+        card.hidden = false;
+        card.focus();
+      }, 400);
+    }
+
+    function showNameOverlay() {
+      nameOverlay.style.display = 'flex';
+      nameOverlay.classList.remove('hidden');
+      senderInput.focus();
+    }
+
+    // Check if we have URL params - if so, skip name overlay
+    function shouldSkipNameOverlay() {
+      const urlParams = getUrlParams();
+      return urlParams.to && urlParams.from;
+    }
+
+    nameForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (validateForm()) {
+        senderName = senderInput.value.trim();
+        recipientName = recipientInput.value.trim();
+        currentQuote = getRandomQuote();
+        initCardWithNames(senderName, recipientName, currentQuote);
+        hideNameOverlay();
+      }
+    });
+
+    // Real-time validation clearing
+    senderInput.addEventListener('input', () => {
+      if (senderInput.value.trim()) {
+        senderInput.classList.remove('error');
+        senderError.classList.remove('visible');
+      }
+    });
+
+    recipientInput.addEventListener('input', () => {
+      if (recipientInput.value.trim()) {
+        recipientInput.classList.remove('error');
+        recipientError.classList.remove('visible');
+      }
+    });
+
+    // ============================================
+    // CARD INITIALIZATION
+    // ============================================
+    function initCardWithNames(sender, recipient, quote) {
+      const year = CARD_CONFIG.YEAR;
+
+      // Update year displays
+      document.getElementById('coverYear').textContent = year;
+      document.getElementById('insideYear').textContent = year;
+
+      // Update recipient
+      const recipientEl = document.getElementById('recipient');
+      recipientEl.innerHTML = `Dear <span>${escapeHtml(recipient)}</span>`;
+
+      // Update quote
+      document.getElementById('quote').textContent = quote;
+
+      // Update sender
+      document.getElementById('sender').textContent = `With love, ${escapeHtml(sender)}`;
+
+      // Update document title
+      document.title = `${escapeHtml(recipient)} - New Year ${year} from ${escapeHtml(sender)}`;
+
+      // Store for share functionality
+      senderName = sender;
+      recipientName = recipient;
+      currentQuote = quote;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function initCardFromUrl() {
+      const urlParams = getUrlParams();
+      const year = parseInt(urlParams.year, 10) || CARD_CONFIG.YEAR;
+      const to = urlParams.to || 'Friend';
+      const from = urlParams.from || 'Someone';
+      const msg = urlParams.msg || getRandomQuote();
+
+      document.getElementById('coverYear').textContent = year;
+      document.getElementById('insideYear').textContent = year;
+
+      const recipientEl = document.getElementById('recipient');
+      recipientEl.innerHTML = `Dear <span>${escapeHtml(to)}</span>`;
+
+      document.getElementById('quote').textContent = msg;
+
+      document.getElementById('sender').textContent = `With love, ${escapeHtml(from)}`;
+
+      document.title = `${escapeHtml(to)} - New Year ${year} from ${escapeHtml(from)}`;
+
+      senderName = from;
+      recipientName = to;
+      currentQuote = msg;
+    }
+
+    // ============================================
+    // SPARKLES & CONFETTI
+    // ============================================
+    function createSparkles(container, count = 12) {
+      if (!container) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      for (let i = 0; i < count; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${70 + Math.random() * 25}%`;
+        sparkle.style.animationDelay = `${Math.random() * 1.5}s`;
+        sparkle.style.animationDuration = `${1.2 + Math.random() * 0.8}s`;
+        container.appendChild(sparkle);
+      }
+    }
+
+    function createConfetti(container, count = 20) {
+      if (!container) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      const colors = ['#d4a843', '#e8c56d', '#f5f0e1', '#fadadd', '#c9b896'];
+      const shapes = ['square', 'circle', 'triangle'];
+
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        const size = 8 + Math.random() * 6;
+
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = color;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size}px`;
+        piece.style.animationDelay = `${Math.random() * 1}s`;
+        piece.style.animationDuration = `${1.5 + Math.random() * 1}s`;
+
+        if (shape === 'circle') {
+          piece.style.borderRadius = '50%';
+        } else if (shape === 'triangle') {
+          piece.style.width = '0';
+          piece.style.height = '0';
+          piece.style.backgroundColor = 'transparent';
+          piece.style.borderLeft = `${size/2}px solid transparent`;
+          piece.style.borderRight = `${size/2}px solid transparent`;
+          piece.style.borderBottom = `${size}px solid ${color}`;
+        }
+
+        container.appendChild(piece);
+      }
+    }
+
+    function triggerEntranceAnimations() {
+      const confettiContainer = document.getElementById('confetti');
+      const insideSparkles = document.getElementById('insideSparkles');
+      createConfetti(confettiContainer);
+      createSparkles(insideSparkles, 15);
+    }
+
+    // ============================================
+    // CARD TOGGLE LOGIC
+    // ============================================
+    let isOpened = false;
+
+    function openCard() {
+      if (isOpened) return;
+      isOpened = true;
+      card.classList.add('opened');
+      card.setAttribute('aria-pressed', 'true');
+      card.setAttribute('aria-label', 'New Year greeting card opened. Press Enter or Space to close.');
+      triggerEntranceAnimations();
+    }
+
+    function closeCard() {
+      if (!isOpened) return;
+      isOpened = false;
+      card.classList.remove('opened');
+      card.setAttribute('aria-pressed', 'false');
+      card.setAttribute('aria-label', 'New Year greeting card. Press Enter or Space to open.');
+    }
+
+    function toggleCard() {
+      if (isOpened) {
+        closeCard();
+      } else {
+        openCard();
+      }
+    }
+
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard();
+      }
+    });
+
+    // ============================================
+    // SHARE FUNCTIONALITY
+    // ============================================
+    const shareBtn = document.getElementById('shareBtn');
+
+    shareBtn.addEventListener('click', async (e) => {
+      e.stopPropagation(); // Prevent card toggle
+      const shareUrl = buildShareUrl(recipientName, senderName, currentQuote, CARD_CONFIG.YEAR);
+      const success = await copyToClipboard(shareUrl);
+      if (success) {
+        showToast('Link copied to clipboard!');
+      } else {
+        showToast('Failed to copy. Try manually.');
+      }
+    });
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Create ambient sparkles on front
+      const frontSparkles = document.getElementById('frontSparkles');
+      createSparkles(frontSparkles, 8);
+
+      if (shouldSkipNameOverlay()) {
+        // Direct URL access with params - skip name input
+        nameOverlay.style.display = 'none';
+        card.hidden = false;
+        initCardFromUrl();
+        card.focus();
+      } else {
+        // Show name input overlay
+        showNameOverlay();
+      }
+    });
+
+    // Handle prefers-reduced-motion changes
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    motionQuery.addEventListener('change', () => {
+      // Animations are handled via CSS custom property
+    });
+  </script>
+</body>
+</html>
